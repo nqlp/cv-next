@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const projectRoot = new URL("../", import.meta.url);
 const locales = ["fr", "en"];
+const cvPaths = { fr: "/Paul_Nguyen_CV.pdf", en: "/Paul_Nguyen_CV_EN.pdf" };
 
 async function waitForOrigin(stdout) {
   let output = "";
@@ -72,15 +73,16 @@ test("production routing", async (t) => {
     });
   }
 
-  await t.test("serves the CV as a PDF without redirecting", async () => {
-    const response = await request("/Paul_Nguyen_CV.pdf");
-    const body = Buffer.from(await response.arrayBuffer());
-    assert.equal(response.status, 200);
-    assert.match(response.headers.get("content-type") ?? "", /^application\/pdf(?:;|$)/i);
-    assert.equal(body.subarray(0, 5).toString("ascii"), "%PDF-");
-  });
-
   for (const locale of locales) {
+    const cvPath = cvPaths[locale];
+    await t.test(`serves the ${locale} CV as a PDF without redirecting`, async () => {
+      const response = await request(cvPath);
+      const body = Buffer.from(await response.arrayBuffer());
+      assert.equal(response.status, 200);
+      assert.match(response.headers.get("content-type") ?? "", /^application\/pdf(?:;|$)/i);
+      assert.equal(body.subarray(0, 5).toString("ascii"), "%PDF-");
+    });
+
     for (const suffix of ["", "/contact"]) {
       const path = `/${locale}${suffix}`;
       await t.test(`${path} serves prerendered HTML in ${locale}`, async () => {
@@ -89,6 +91,9 @@ test("production routing", async (t) => {
         const html = await response.text();
         assert.equal(response.status, 200);
         assert.match(html, new RegExp(`<html\\b[^>]*\\blang="${locale}"`));
+        if (suffix === "") {
+          assert.ok(html.includes(`href="${cvPath}"`), `Missing ${locale} CV link`);
+        }
       });
     }
   }
