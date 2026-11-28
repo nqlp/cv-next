@@ -63,6 +63,8 @@ npm run lint && npm run typecheck && npm test
 
 Les tests couvrent la parité des clés entre `fr.json` et `en.json`, et le matcher du middleware — la règle de routing dont une régression rendrait la page d'accueil sur toutes les URL.
 
+Pour vérifier le changement de langue dans Chromium, exécuter `npx playwright install chromium --only-shell`, puis `npm run build` et `npm run test:browser`.
+
 ## 📈 Pipeline CI/CD
 
 Le projet utilise **GitHub Actions** pour garantir la stabilité du code à chaque modification :
@@ -142,6 +144,8 @@ npm run lint && npm run typecheck && npm test
 ```
 
 The tests cover key parity between `fr.json` and `en.json`, and the middleware matcher — the routing rule whose regression would serve the home page on every URL.
+
+To check language switching in Chromium, run `npx playwright install chromium --only-shell`, then `npm run build` and `npm run test:browser`.
 
 ## 📈 CI/CD Pipeline
 

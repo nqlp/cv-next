@@ -11,7 +11,8 @@ export default function LanguageSwitch() {
 
     const toggleLocale = () => {
         const newLocale = locale === "fr" ? "en" : "fr";
-        router.replace(pathname, { locale: newLocale, scroll: false });
+        const { search, hash } = window.location;
+        router.replace(`${pathname}${search}${hash}`, { locale: newLocale, scroll: false });
     };
 
     return (
