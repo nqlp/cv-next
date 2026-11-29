@@ -18,7 +18,7 @@ export default async function HeroSection() {
       <div className="hero-eyebrow eyebrow"><span className="status-dot" /> {d("discipline")} <span className="hero-location"><MapPin size={13} />{location("title")}</span></div>
       <div className="hero-grid">
         <motion.div animate={{ y: [16, 0] }} transition={{ duration: 0.65 }} className="hero-copy">
-          <h1>Paul<span>Nguyen<span className="name-period">.</span></span></h1>
+          <h1>Paul{" "}<span>Nguyen<span className="name-period" aria-hidden="true">.</span></span></h1>
           <p className="hero-statement">{d("headline")}<br /><span>{d("headline_accent")}</span></p>
           <p className="hero-description">{t("role_prefix")} <strong>{t("role_highlight")}</strong>. {t("description")}</p>
           <div className="hero-actions">

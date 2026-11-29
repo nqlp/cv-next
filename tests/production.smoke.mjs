@@ -74,6 +74,12 @@ test("production routing", async (t) => {
   }
 
   for (const locale of locales) {
+    await t.test(`returns a non-indexable 404 for an unknown ${locale} page`, async () => {
+      const response = await request(`/${locale}/missing-page`);
+      assert.equal(response.status, 404);
+      assert.match(await response.text(), /<meta\b[^>]*\bname="robots"[^>]*\bcontent="noindex"/);
+    });
+
     const cvPath = cvPaths[locale];
     await t.test(`serves the ${locale} CV as a PDF without redirecting`, async () => {
       const response = await request(cvPath);

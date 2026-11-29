@@ -8,7 +8,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ThemeProvider from "@/components/providers/ThemeProvider";
 import { routing } from "@/i18n/routing";
-import { AUTHOR_NAME, SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
+import { AUTHOR_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
 import "../globals.css";
 
 /**
@@ -33,53 +33,13 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({
-  params
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) notFound();
-  setRequestLocale(locale);
-
-  const t = await getTranslations({ locale, namespace: "Meta" });
-  const title = t("title");
-  const description = t("description");
-
-  return {
-    metadataBase: new URL(SITE_URL),
-    title: {
-      default: title,
-      template: `%s | ${AUTHOR_NAME}`,
-    },
-    description,
-    // The site already follows the system theme and has its own theme switch.
-    other: { "darkreader-lock": "true" },
-    keywords: ["Paul Nguyen", "ÉTS Montréal", "Génie Logiciel", "Club Cédille", "nqlp"],
-    authors: [{ name: AUTHOR_NAME }],
-    alternates: {
-      canonical: `/${locale}`,
-      languages: {
-        fr: "/fr",
-        en: "/en",
-        "x-default": `/${routing.defaultLocale}`,
-      },
-    },
-    openGraph: {
-      title,
-      description,
-      url: `/${locale}`,
-      siteName: SITE_NAME,
-      locale: t("og_locale"),
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  };
-}
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  authors: [{ name: AUTHOR_NAME }],
+  // The site already follows the system theme and has its own theme switch.
+  other: { "darkreader-lock": "true" },
+};
 
 export default async function RootLayout({
   children,
@@ -102,34 +62,11 @@ export default async function RootLayout({
     getMessages({ locale }),
   ]);
 
-  const personJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: AUTHOR_NAME,
-    url: `${SITE_URL}/${locale}`,
-    jobTitle: "Software Engineering Student",
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "École de technologie supérieure (ÉTS)",
-    },
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Montréal",
-      addressRegion: "QC",
-      addressCountry: "CA",
-    },
-    sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin],
-  };
-
   return (
     // `suppressHydrationWarning`: next-themes writes `class` onto <html> from its
     // pre-hydration script, before React takes over.
     <html lang={locale} suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
         <ThemeProvider>
           <NextIntlClientProvider messages={{ Nav, Error }}>
             <a
