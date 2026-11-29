@@ -1,38 +1,30 @@
-import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { SOCIAL_LINKS } from "@/lib/site";
-import { routing } from "@/i18n/routing";
+import { notFound } from "next/navigation";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
-import { Link } from "@/i18n/routing";
+import { Link, routing } from "@/i18n/routing";
+import { portfolioMetadata } from "@/lib/seo";
+import { AUTHOR_NAME, SOCIAL_LINKS } from "@/lib/site";
 
 export async function generateMetadata({
     params,
 }: {
     params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+}) {
     const { locale } = await params;
-    const t = await getTranslations({ locale, namespace: "Contact" });
-    const tMeta = await getTranslations({ locale, namespace: "Meta" });
+    if (!hasLocale(routing.locales, locale)) notFound();
+    const [t, tMeta] = await Promise.all([
+        getTranslations({ locale, namespace: "Contact" }),
+        getTranslations({ locale, namespace: "Meta" }),
+    ]);
 
-    return {
-        title: t("meta_title"),
+    return portfolioMetadata({
+        locale,
+        page: "/contact",
+        title: `${t("meta_title")} | ${AUTHOR_NAME}`,
         description: t("meta_description"),
-        alternates: {
-            canonical: `/${locale}/contact`,
-            languages: {
-                fr: "/fr/contact",
-                en: "/en/contact",
-                "x-default": `/${routing.defaultLocale}/contact`,
-            },
-        },
-        openGraph: {
-            title: t("meta_title"),
-            description: t("meta_description"),
-            url: `/${locale}/contact`,
-            locale: tMeta("og_locale"),
-            type: "website",
-        },
-    };
+        ogLocale: tMeta("og_locale"),
+    });
 }
 
 export default async function ContactPage({

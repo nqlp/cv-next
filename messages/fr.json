@@ -1,7 +1,8 @@
 {
     "Meta": {
-        "title": "Paul Nguyen - Étudiant en Génie Logiciel",
-        "description": "Portfolio de Paul Nguyen, étudiant en Génie Logiciel à l'École de technologie supérieure (ÉTS) à Montréal, Québec.",
+        "title": "Paul Nguyen | Étudiant en génie logiciel à Montréal",
+        "description": "Étudiant en génie logiciel à l’ÉTS à Montréal. Découvrez mes projets et mon expérience en développement full-stack, dont un système d’entrepôt intégré à Shopify.",
+        "role": "Étudiant en génie logiciel",
         "og_locale": "fr_CA"
     },
     "Nav": {
