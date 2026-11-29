@@ -40,7 +40,7 @@ export default async function OpengraphImage({
                     {AUTHOR_NAME}
                 </div>
                 <div style={{ display: "flex", fontSize: 40, color: "#a5f3fc", marginTop: 16 }}>
-                    {t("title").replace(`${AUTHOR_NAME} - `, "")}
+                    {t("role")}
                 </div>
                 <div style={{ display: "flex", fontSize: 28, color: "#cbd5e1", marginTop: 32 }}>
                     {tLocation("title")}

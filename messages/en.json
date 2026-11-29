@@ -1,7 +1,8 @@
 {
     "Meta": {
-        "title": "Paul Nguyen - Software Engineering Student",
-        "description": "Portfolio of Paul Nguyen, a Software Engineering student at École de technologie supérieure (ETS) in Montreal, Quebec.",
+        "title": "Paul Nguyen | Software Engineering Student in Montréal",
+        "description": "Software engineering student at ÉTS in Montréal. Explore my projects and full-stack experience, including a warehouse management system integrated with Shopify.",
+        "role": "Software Engineering Student",
         "og_locale": "en_CA"
     },
     "Nav": {

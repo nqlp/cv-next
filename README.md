@@ -1,163 +1,119 @@
 # 🚀 Portfolio de Paul Nguyen
-[*English will follow*](#english-version)
 
-Ce projet est une application web haute performance servant de portfolio personnel. Développé avec **Next.js 16**, il démontre des compétences en architecture logicielle, en internationalisation (i18n) et en automatisation de déploiement (CI/CD).
+[English version](#english-version)
 
-**Lien:** https://paulnguyen.vercel.app
+Portfolio bilingue présentant mes projets, mon expérience et ma formation en génie logiciel à l’ÉTS. Il est développé avec [Next.js 16](https://nextjs.org/) (App Router), [TypeScript](https://www.typescriptlang.org/), [Tailwind CSS](https://tailwindcss.com/), [Motion](https://motion.dev/) et [next-intl](https://next-intl.dev/).
 
-## 🛠️ Stack Technique
+[Site en français](https://paulnguyen.vercel.app/fr) · [Site en anglais](https://paulnguyen.vercel.app/en) · [CV en français (PDF)](public/Paul_Nguyen_CV.pdf) · [CV en anglais (PDF)](public/Paul_Nguyen_CV_EN.pdf)
 
-* **Framework :** [Next.js 16](https://nextjs.org/) (App Router)
-* **Langage :** [TypeScript](https://www.typescriptlang.org/)
-* **Style & Animations :** [Tailwind CSS](https://tailwindcss.com/) & [Motion](https://motion.dev/)
-* **Internationalisation :** [next-intl](https://next-intl-docs.vercel.app/) (Support complet Français / Anglais)
-* **Qualité & CI/CD :** GitHub Actions (lint, typecheck, tests, build), ESLint, [Vitest](https://vitest.dev/)
+## Fonctionnalités
 
-## ✨ Fonctionnalités Clés
+- **Navigation bilingue** — Le sélecteur de langue conserve la page, les paramètres de l’URL et l’ancre de section. Le bouton de téléchargement ouvre le CV dans la langue de la page d’accueil.
+- **Rendu statique** — Les pages d’accueil et de contact sont prérendues en français et en anglais (`/fr`, `/en`, `/fr/contact`, `/en/contact`). Chaque page contient une URL canonique et des liens `hreflang`. Le sitemap inclut les variantes linguistiques.
+- **Interface** — Thèmes clair et sombre, animations qui respectent la préférence de mouvement réduit et lien de contact par courriel.
 
-* **Bilingue (FR/EN) :** Détection automatique de la langue et routing localisé (ex: `/fr`, `/en`), avec `hreflang`, canonical et sitemap par locale.
-* **Rendu statique :** les quatre pages (`/fr`, `/en`, `/fr/contact`, `/en/contact`) sont pré-rendues au build.
-* **Contact direct :** liens courriel et adresse copiable sur les pages de contact FR/EN.
-* **Thème Sombre/Clair :** Support complet du mode nuit via `next-themes`, sans flash au chargement.
-* **Performance :** Optimisation des images (`next/image`, AVIF/WebP) et polices Google servies par `next/font`.
-* **Architecture Propre :** Séparation claire entre les données statiques (`/data`), les composants UI et les traductions.
+## Installation locale
 
-## 🏗️ Structure du Projet
+Node.js **24.x** et npm sont requis. Aucune variable d’environnement ni base de données n’est nécessaire.
 
-```text
-messages/         # Dictionnaires de traduction JSON (fr.json, en.json)
-tests/            # Tests Vitest (parité i18n, matcher de routing)
-src/
-├── app/          # Routes, layouts et pages (Next.js App Router)
-├── components/   # Composants React (sections, UI réutilisable, providers)
-├── data/         # Structure des projets et compétences (le texte vient de messages/)
-├── i18n/         # Configuration du routing et des requêtes de traduction
-├── lib/          # Modules transverses (identité du site, variants Motion)
-└── proxy.ts      # Middleware Next : redirection de locale
-```
-
-## 🚀 Installation Locale
-
-Prérequis : Node.js 24.x.
-
-1. **Cloner le dépôt :**
 ```bash
 git clone https://github.com/nqlp/cv-next.git
-```
-
-2. **Installer les dépendances :**
-```bash
-npm install
-```
-
-Aucune variable d’environnement ni base de données n’est requise. L’adresse publique se configure dans `src/lib/site.ts`.
-
-3. **Lancer le mode développement :**
-```bash
+cd cv-next
+npm ci
 npm run dev
 ```
 
-## 🧪 Tests et vérifications
+Ouvrir [la page d’accueil locale](http://localhost:3000/fr). La compilation utilise `next/font/google` et nécessite un accès à Google Fonts.
+
+## Tests et vérifications
 
 ```bash
-npm run lint && npm run typecheck && npm test && npm run build && npm run test:smoke
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run test:smoke
+npx playwright install chromium --only-shell
+npm run test:browser
 ```
 
-Les tests couvrent la parité des clés entre `fr.json` et `en.json`, et le matcher du middleware — la règle de routing dont une régression rendrait la page d'accueil sur toutes les URL.
+- **Vitest** vérifie notamment la parité des traductions et les règles de redirection de langue.
+- **Tests de production** — Vérifient les pages prérendues, les redirections de `/contact` et les liens vers les deux PDF.
+- **Playwright** — Vérifie le changement de langue dans Chromium sur ordinateur et sur mobile.
 
-## 📈 Pipeline CI/CD
+Les deux suites de production démarrent leur propre serveur après la compilation. [GitHub Actions](.github/workflows/ci.yml) exécute ces vérifications sur les demandes de fusion vers `main` et les mises à jour de `main`.
 
-Le projet utilise **GitHub Actions** pour garantir la stabilité du code à chaque modification :
+## Structure du projet
 
-* **Linting :** Vérification du style de code avec ESLint.
-* **Type-check :** Validation stricte des types TypeScript (`tsc --noEmit`).
-* **Tests :** Suite Vitest.
-* **Build :** Test de compilation pour prévenir les erreurs en production.
-* **Tests en production locale :** Vérification des redirections de langue, des pages pré-rendues et de l’accès direct au PDF après le build.
+| Dossier | Contenu |
+| --- | --- |
+| [`src/app/`](src/app/) | Pages et métadonnées Next.js |
+| [`src/components/`](src/components/) | Sections du portfolio et composants d’interface |
+| [`src/data/`](src/data/) | Données des projets et des compétences |
+| [`src/i18n/`](src/i18n/) et [`messages/`](messages/) | Navigation bilingue et traductions |
+| [`src/lib/site.ts`](src/lib/site.ts) | URL du site et coordonnées publiques |
+| [`public/`](public/) | CV et ressources statiques |
+| [`tests/`](tests/) | Tests unitaires, de production et de navigateur |
 
----
-
-*Fait avec ❤️ par Paul Nguyen — Étudiant en Génie Logiciel à l'ÉTS.*
+*Fait avec ❤️ par Paul Nguyen — Étudiant en génie logiciel à l’ÉTS.*
 
 ---
 
 <a id="english-version"></a>
-# 🚀 Paul Nguyen's Portfolio
 
-This project is a high-performance web application serving as my personal portfolio. Built with **Next.js 16**, it demonstrates expertise in software architecture, internationalization (i18n) and deployment automation (CI/CD).
+# 🚀 Paul Nguyen’s Portfolio
 
-**Link**: https://paulnguyen.vercel.app
+A bilingual portfolio showcasing my projects, experience, and software engineering studies at ÉTS. It’s built with [Next.js 16](https://nextjs.org/) (App Router), [TypeScript](https://www.typescriptlang.org/), [Tailwind CSS](https://tailwindcss.com/), [Motion](https://motion.dev/), and [next-intl](https://next-intl.dev/).
 
-## 🛠️ Tech Stack
+[English site](https://paulnguyen.vercel.app/en) · [French site](https://paulnguyen.vercel.app/fr) · [English CV (PDF)](public/Paul_Nguyen_CV_EN.pdf) · [French CV (PDF)](public/Paul_Nguyen_CV.pdf)
 
-* **Framework:** [Next.js 16](https://nextjs.org/) (App Router)
-* **Language:** [TypeScript](https://www.typescriptlang.org/)
-* **Styling & Animations:** [Tailwind CSS](https://tailwindcss.com/) & [Motion](https://motion.dev/)
-* **Internationalization:** [next-intl](https://next-intl-docs.vercel.app/) (Full English / French support)
-* **Quality & CI/CD:** GitHub Actions (lint, typecheck, tests, build), ESLint, [Vitest](https://vitest.dev/)
+## Features
 
-## ✨ Key Features
+- **Bilingual navigation** — Switching languages keeps the current page, query parameters, and section anchor. The download button opens the CV in the homepage’s language.
+- **Static rendering** — The French and English home and contact pages are prerendered (`/fr`, `/en`, `/fr/contact`, `/en/contact`). Each page has a canonical URL and `hreflang` links. The sitemap includes both language variants.
+- **Interface** — Light and dark themes, animations that respect reduced motion preferences, and a direct email link.
 
-* **Bilingual (EN/FR):** Automatic language detection and localized routing (e.g., `/en`, `/fr`), with `hreflang`, canonical URLs and a per-locale sitemap.
-* **Static rendering:** all four pages (`/fr`, `/en`, `/fr/contact`, `/en/contact`) are prerendered at build time.
-* **Direct contact:** email links and a copyable address on the FR/EN contact pages.
-* **Dark/Light Mode:** Full dark mode support via `next-themes`, with no flash on load.
-* **Performance:** Optimized images (`next/image`, AVIF/WebP) and Google fonts served through `next/font`.
-* **Clean Architecture:** Clear separation between static data (`/data`), UI components, and translations.
+## Local setup
 
-## 🏗️ Project Structure
+Node.js **24.x** and npm are required. The project needs no environment variables or database.
 
-```text
-messages/         # JSON translation dictionaries (en.json, fr.json)
-tests/            # Vitest tests (i18n parity, routing matcher)
-src/
-├── app/          # Routes, layouts, and pages (Next.js App Router)
-├── components/   # React components (sections, reusable UI, providers)
-├── data/         # Project and skill structure (text lives in messages/)
-├── i18n/         # Routing and translation request configuration
-├── lib/          # Cross-cutting modules (site identity, Motion variants)
-└── proxy.ts      # Next middleware: locale redirection
-```
-
-## 🚀 Local Installation
-
-Requires Node.js 24.x.
-
-1. **Clone the repository:**
 ```bash
 git clone https://github.com/nqlp/cv-next.git
-```
-
-2. **Install dependencies:**
-```bash
-npm install
-```
-
-No environment variables or database are required. Configure the public email address in `src/lib/site.ts`.
-
-3. **Run in development mode:**
-```bash
+cd cv-next
+npm ci
 npm run dev
 ```
 
-## 🧪 Tests and checks
+Open [the local homepage](http://localhost:3000/en). The build uses `next/font/google` and requires access to Google Fonts.
+
+## Tests and checks
 
 ```bash
-npm run lint && npm run typecheck && npm test && npm run build && npm run test:smoke
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run test:smoke
+npx playwright install chromium --only-shell
+npm run test:browser
 ```
 
-The tests cover key parity between `fr.json` and `en.json`, and the middleware matcher — the routing rule whose regression would serve the home page on every URL.
+- **Vitest** checks translation parity and locale routing rules, among other things.
+- **Production smoke tests** check prerendered pages, `/contact` redirects, and links to both PDFs.
+- **Playwright** checks language switching in Chromium on desktop and mobile.
 
-## 📈 CI/CD Pipeline
+Both suites that use the production build start their own server. [GitHub Actions](.github/workflows/ci.yml) runs these checks on pull requests to `main` and pushes to `main`.
 
-This project uses **GitHub Actions** to ensure code stability with every push:
+## Project structure
 
-* **Linting:** Code style verification with ESLint.
-* **Type-check:** Strict TypeScript type validation (`tsc --noEmit`).
-* **Tests:** Vitest suite.
-* **Build:** Compilation test to prevent production errors.
-* **Production smoke tests:** Verify locale redirects, prerendered pages, and direct PDF access after the build.
+| Location | Contents |
+| --- | --- |
+| [`src/app/`](src/app/) | Next.js pages and metadata |
+| [`src/components/`](src/components/) | Portfolio sections and UI components |
+| [`src/data/`](src/data/) | Project and skill data |
+| [`src/i18n/`](src/i18n/) and [`messages/`](messages/) | Locale-aware navigation and translations |
+| [`src/lib/site.ts`](src/lib/site.ts) | Site URL and public contact details |
+| [`public/`](public/) | CVs and static assets |
+| [`tests/`](tests/) | Unit, production smoke, and browser tests |
 
----
-
-*Built with ❤️ by Paul Nguyen — Software Engineering Student at ÉTS.*
+*Built with ❤️ by Paul Nguyen — Software engineering student at ÉTS.*
