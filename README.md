@@ -38,6 +38,8 @@ src/
 
 ## 🚀 Installation Locale
 
+Prérequis : Node.js 24.x.
+
 1. **Cloner le dépôt :**
 ```bash
 git clone https://github.com/nqlp/cv-next.git
@@ -58,7 +60,7 @@ npm run dev
 ## 🧪 Tests et vérifications
 
 ```bash
-npm run lint && npm run typecheck && npm test
+npm run lint && npm run typecheck && npm test && npm run build && npm run test:smoke
 ```
 
 Les tests couvrent la parité des clés entre `fr.json` et `en.json`, et le matcher du middleware — la règle de routing dont une régression rendrait la page d'accueil sur toutes les URL.
@@ -71,6 +73,7 @@ Le projet utilise **GitHub Actions** pour garantir la stabilité du code à chaq
 * **Type-check :** Validation stricte des types TypeScript (`tsc --noEmit`).
 * **Tests :** Suite Vitest.
 * **Build :** Test de compilation pour prévenir les erreurs en production.
+* **Tests en production locale :** Vérification des redirections de langue, des pages pré-rendues et de l’accès direct au PDF après le build.
 
 ---
 
@@ -118,6 +121,8 @@ src/
 
 ## 🚀 Local Installation
 
+Requires Node.js 24.x.
+
 1. **Clone the repository:**
 ```bash
 git clone https://github.com/nqlp/cv-next.git
@@ -138,7 +143,7 @@ npm run dev
 ## 🧪 Tests and checks
 
 ```bash
-npm run lint && npm run typecheck && npm test
+npm run lint && npm run typecheck && npm test && npm run build && npm run test:smoke
 ```
 
 The tests cover key parity between `fr.json` and `en.json`, and the middleware matcher — the routing rule whose regression would serve the home page on every URL.
@@ -151,6 +156,7 @@ This project uses **GitHub Actions** to ensure code stability with every push:
 * **Type-check:** Strict TypeScript type validation (`tsc --noEmit`).
 * **Tests:** Vitest suite.
 * **Build:** Compilation test to prevent production errors.
+* **Production smoke tests:** Verify locale redirects, prerendered pages, and direct PDF access after the build.
 
 ---
 
