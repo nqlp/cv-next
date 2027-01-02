@@ -3,6 +3,7 @@ import { Mail } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import { AUTHOR_NAME, SOCIAL_LINKS } from "@/lib/site";
+import CopyrightYear from "./CopyrightYear";
 import LanguageSwitch from "./LanguageSwitch";
 
 const ICON_LINK_CLASS =
@@ -25,7 +26,7 @@ export default async function Footer() {
                             {AUTHOR_NAME}
                         </Link>
                         <p className="text-slate-400 text-sm mt-2">
-                            © {new Date().getFullYear()} {t("rights")}
+                            © <CopyrightYear /> {t("rights")}
                         </p>
                     </div>
 
